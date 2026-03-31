@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<!--
+  =====================================================
+  LUMIÈRE & SENS — Site e-commerce bougies & parfums
+  =====================================================
+  Stack     : HTML5 / CSS3 / TypeScript (compilé JS)
+  Backend   : PHP 8.2 + MySQL (IONOS)
+  i18n      : FR / EN / DE
+  WCAG      : 2.1 niveau AA (US/Canada compliant)
+  Responsive: dès 320px
+  Auteur    : Généré pour Lumière & Sens
+  =====================================================
+-->
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <!-- Viewport responsive dès 320px -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <!-- SEO de base -->
+  <meta name="description" content="Lumière & Sens — Bougies artisanales et parfums d'intérieur. Livraison rapide en France, Belgique, Suisse et Canada.">
+  <meta name="theme-color" content="#f5f0eb">
+  <!-- Open Graph pour partage réseaux sociaux -->
+  <meta property="og:title" content="Lumière & Sens">
+  <meta property="og:description" content="Bougies artisanales et parfums d'intérieur haut de gamme">
+  <meta property="og:image" content="public/images/og-cover.jpg">
+  <meta property="og:type" content="website">
+  <!-- WCAG : fournir un titre descriptif à chaque page -->
+  <title>Lumière & Sens — Bougies & Parfums d'intérieur</title>
+  <!-- Preconnect pour performances -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Polices : Cormorant (titres élégants) + Inter (texte lisible) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Feuilles de style principales -->
+  <link rel="stylesheet" href="public/css/reset.css">
+  <link rel="stylesheet" href="public/css/variables.css">
+  <link rel="stylesheet" href="public/css/accessibility.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <link rel="stylesheet" href="public/css/components.css">
+  <link rel="stylesheet" href="public/css/pages/home.css">
+  <!-- Icônes SVG inline (pas de librairie externe = meilleure perf) -->
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+  <!-- Préchargement des ressources critiques -->
+  <link rel="preload" href="public/js/app.js" as="script">
+</head>
+<body class="theme-default" data-lang="fr">
+
+  <!-- =====================================================
+       SKIP LINKS — WCAG 2.4.1 : Contourner les blocs répétitifs
+       Permettent aux utilisateurs clavier/lecteur d'écran de
+       sauter directement au contenu principal
+  ====================================================== -->
+  <div class="skip-links" role="navigation" aria-label="Liens de navigation rapide">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <a href="#main-nav" class="skip-link">Aller à la navigation</a>
+    <a href="#footer" class="skip-link">Aller au pied de page</a>
+  </div>
+
+  <!-- =====================================================
+       BARRE D'ACCESSIBILITÉ
+       Boutons permanents : Dyslexie / Zoom / Daltonisme
+       WCAG 1.4.4 (redimensionnement texte) & 1.4.11 (non-texte)
+  ====================================================== -->
+  <div class="accessibility-bar" role="toolbar" aria-label="Options d'accessibilité">
+    <div class="accessibility-bar__inner">
+      <!-- Bouton mode Dyslexie : active la police OpenDyslexic -->
+      <button
+        id="btn-dyslexia"
+        class="a11y-btn"
+        aria-pressed="false"
+        title="Activer/désactiver la police pour dyslexiques"
+        data-i18n="a11y.dyslexia"
+      >
+        <!-- Icône SVG inline accessible -->
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h8m-8 6h16"/>
+        </svg>
+        <span class="a11y-btn__label">Dys</span>
+      </button>
+
+      <!-- Bouton Zoom texte : augmente la taille de base de 120% puis 140% -->
+      <button
+        id="btn-zoom"
+        class="a11y-btn"
+        aria-pressed="false"
+        title="Agrandir le texte"
+        data-i18n="a11y.zoom"
+        data-zoom-level="0"
+      >
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+        </svg>
+        <span class="a11y-btn__label">A+</span>
+      </button>
+
+      <!-- Bouton Daltonisme : filtre SVG pour simulation deutéranopie -->
+      <button
+        id="btn-colorblind"
+        class="a11y-btn"
+        aria-pressed="false"
+        title="Mode daltonien"
+        data-i18n="a11y.colorblind"
+      >
+        <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 2a10 10 0 0 1 0 20"/>
+        </svg>
+        <span class="a11y-btn__label">👁</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       EN-TÊTE / HEADER
+       Navigation principale + langue + panier
+  ====================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+
+        <!-- Logo de la marque -->
+        <a href="index.html" class="site-logo" aria-label="Lumière & Sens — Retour à l'accueil">
+          <span class="logo-text" aria-hidden="true">
+            <span class="logo-accent">L&S</span>
+          </span>
+          <span class="logo-full">Lumière <em>&</em> Sens</span>
+        </a>
+
+        <!-- =====================================================
+             NAVIGATION PRINCIPALE
+             WCAG 4.1.2 : rôle nav + aria-label descriptif
+             Menu burger mobile/tablette avec état aria-expanded
+        ====================================================== -->
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Navigation principale">
+          <!-- Bouton burger — visible mobile/tablette uniquement -->
+          <button
+            class="burger-btn"
+            id="burger-btn"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+            aria-label="Ouvrir le menu de navigation"
+          >
+            <!-- 3 lignes animées en CSS pour l'animation X -->
+            <span class="burger-bar" aria-hidden="true"></span>
+            <span class="burger-bar" aria-hidden="true"></span>
+            <span class="burger-bar" aria-hidden="true"></span>
+          </button>
+
+          <!-- Menu principal — id lié au bouton burger via aria-controls -->
+          <ul class="nav-menu" id="nav-menu" role="list">
+            <li><a href="index.html" class="nav-link active" aria-current="page" data-i18n="nav.home">Accueil</a></li>
+            <li><a href="boutique.html" class="nav-link" data-i18n="nav.shop">Boutique</a></li>
+            <li class="nav-item--dropdown">
+              <!-- Sous-menu accessible au clavier -->
+              <button class="nav-link nav-link--dropdown" aria-expanded="false" aria-haspopup="true" data-i18n="nav.collections">
+                Collections
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="6,9 12,15 18,9"/>
+                </svg>
+              </button>
+              <ul class="dropdown-menu" role="list">
+                <li><a href="boutique.html?cat=bougies" data-i18n="nav.candles">Bougies</a></li>
+                <li><a href="boutique.html?cat=parfums" data-i18n="nav.perfumes">Parfums d'intérieur</a></li>
+                <li><a href="boutique.html?cat=coffrets" data-i18n="nav.giftsets">Coffrets cadeaux</a></li>
+                <li><a href="boutique.html?cat=nouveautes" data-i18n="nav.new">Nouveautés</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html" class="nav-link" data-i18n="nav.about">Notre histoire</a></li>
+            <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Actions en-tête : langue + recherche + panier -->
+        <div class="header__actions">
+          <!-- Sélecteur de langue — WCAG : label visible -->
+          <div class="lang-switcher" role="navigation" aria-label="Changer de langue">
+            <button class="lang-btn" aria-expanded="false" aria-haspopup="listbox" id="lang-btn">
+              <span id="lang-current">FR</span>
+              <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6,9 12,15 18,9"/>
+              </svg>
+            </button>
+            <ul class="lang-dropdown" role="listbox" aria-labelledby="lang-btn" id="lang-dropdown">
+              <li role="option" aria-selected="true"><button data-lang="fr">Français</button></li>
+              <li role="option" aria-selected="false"><button data-lang="en">English</button></li>
+              <li role="option" aria-selected="false"><button data-lang="de">Deutsch</button></li>
+            </ul>
+          </div>
+
+          <!-- Recherche rapide -->
+          <button class="icon-btn" id="search-btn" aria-label="Rechercher un produit">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+
+          <!-- Compte utilisateur -->
+          <a href="compte.html" class="icon-btn" aria-label="Mon compte">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </a>
+
+          <!-- Panier avec compteur d'articles -->
+          <a href="panier.html" class="icon-btn cart-btn" aria-label="Panier — 0 articles">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <!-- Badge compteur — mis à jour par JavaScript -->
+            <span class="cart-badge" id="cart-count" aria-live="polite" aria-atomic="true">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre de recherche expansible -->
+    <div class="search-bar" id="search-bar" role="search" aria-label="Rechercher dans la boutique" hidden>
+      <div class="container">
+        <label for="search-input" class="sr-only">Rechercher un produit</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Bougie vanille, parfum jasmin..."
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-controls="search-results"
+        >
+        <button class="search-submit" aria-label="Lancer la recherche">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <button class="search-close" id="search-close" aria-label="Fermer la recherche">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <!-- Résultats en direct avec live region WCAG -->
+        <div id="search-results" role="listbox" aria-label="Résultats de recherche" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       CONTENU PRINCIPAL
+       WCAG 1.3.1 : landmark main obligatoire
+  ====================================================== -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- ===== SECTION HÉRO ===== -->
+    <section class="hero" aria-label="Présentation de la boutique">
+      <!-- Image de fond avec alt vide car décorative -->
+      <div class="hero__media">
+        <!-- Vidéo muette en arrière-plan (autoplay, loop, muted = accessible car pas d'audio) -->
+        <video
+          class="hero__video"
+          autoplay
+          loop
+          muted
+          playsinline
+          aria-hidden="true"
+          poster="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?w=1920&q=80"
+        >
+          <!-- Pexels / Unsplash : vidéo libre de droits d'une bougie -->
+          <source src="public/video/hero-candle.mp4" type="video/mp4">
+          <!-- Fallback image si vidéo non supportée -->
+        </video>
+        <div class="hero__overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__content">
+          <!-- Titre H1 principal — WCAG : un seul H1 par page -->
+          <h1 class="hero__title" data-i18n="home.hero.title">
+            L'art de la <em>lumière</em><br>chez vous
+          </h1>
+          <p class="hero__subtitle" data-i18n="home.hero.subtitle">
+            Bougies artisanales et parfums d'intérieur<br>
+            fabriqués en France, livrés dans le monde entier
+          </p>
+          <div class="hero__cta">
+            <a href="boutique.html" class="btn btn--primary btn--large" data-i18n="home.hero.cta">
+              Découvrir la collection
+            </a>
+            <a href="about.html" class="btn btn--ghost btn--large" data-i18n="home.hero.cta2">
+              Notre savoir-faire
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BANDEAU USP (Arguments de vente) ===== -->
+    <section class="usp-bar" aria-label="Nos engagements">
+      <div class="container">
+        <ul class="usp-list" role="list">
+          <li class="usp-item">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span data-i18n="usp.quality">Ingrédients naturels certifiés</span>
+          </li>
+          <li class="usp-item">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span data-i18n="usp.delivery">Livraison offerte dès 50€</span>
+          </li>
+          <li class="usp-item">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/>
+            </svg>
+            <span data-i18n="usp.handmade">Fait main, en France</span>
+          </li>
+          <li class="usp-item">
+            <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span data-i18n="usp.support">Service client 7j/7</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== PRODUITS VEDETTES ===== -->
+    <section class="featured-products" aria-labelledby="featured-title">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="featured-title" class="section-title" data-i18n="home.featured.title">Nos bestsellers</h2>
+          <p class="section-subtitle" data-i18n="home.featured.subtitle">
+            Les préférés de nos clients, semaine après semaine
+          </p>
+        </header>
+
+        <!-- Grille de produits — remplie dynamiquement par PHP/JS -->
+        <div class="products-grid" id="featured-grid" role="list" aria-label="Produits vedettes">
+          <!-- Produit 1 : Bougie Vanille & Ambre -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <!-- Images Unsplash libres de droits -->
+              <img
+                src="https://images.unsplash.com/photo-1608181831718-c9fbc4c50f79?w=600&q=80"
+                alt="Bougie artisanale Vanille & Ambre — contenance 200g, durée de combustion 45h"
+                class="product-card__image"
+                loading="lazy"
+                width="600"
+                height="600"
+              >
+              <!-- Badge promotionnel -->
+              <span class="product-badge product-badge--new" aria-label="Nouveau produit">New</span>
+              <!-- Bouton ajout rapide au panier -->
+              <button
+                class="product-card__quick-add"
+                data-product-id="1"
+                data-product-name="Bougie Vanille &amp; Ambre"
+                data-product-price="28.90"
+                aria-label="Ajouter Bougie Vanille et Ambre au panier — 28,90 €"
+              >
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span data-i18n="product.addToCart">Ajouter</span>
+              </button>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Bougie</p>
+              <h3 class="product-card__name">
+                <a href="produit.html?id=1" class="product-card__link">Vanille & Ambre</a>
+              </h3>
+              <!-- Prix avec balisage sémantique WCAG -->
+              <p class="product-card__price">
+                <span class="sr-only">Prix :</span>
+                <strong>28,90 €</strong>
+              </p>
+              <!-- Étoiles d'évaluation accessibles -->
+              <div class="product-rating" role="img" aria-label="Note : 4,8 sur 5 étoiles">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rating-count">(127)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produit 2 : Bougie Figue & Cèdre -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?w=600&q=80"
+                alt="Bougie artisanale Figue & Cèdre — contenance 180g, durée de combustion 40h"
+                class="product-card__image"
+                loading="lazy"
+                width="600"
+                height="600"
+              >
+              <span class="product-badge product-badge--best" aria-label="Meilleure vente">Best</span>
+              <button
+                class="product-card__quick-add"
+                data-product-id="2"
+                data-product-name="Bougie Figue &amp; Cèdre"
+                data-product-price="26.90"
+                aria-label="Ajouter Bougie Figue et Cèdre au panier — 26,90 €"
+              >
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span data-i18n="product.addToCart">Ajouter</span>
+              </button>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Bougie</p>
+              <h3 class="product-card__name">
+                <a href="produit.html?id=2" class="product-card__link">Figue & Cèdre</a>
+              </h3>
+              <p class="product-card__price">
+                <span class="sr-only">Prix :</span>
+                <strong>26,90 €</strong>
+              </p>
+              <div class="product-rating" role="img" aria-label="Note : 4,9 sur 5 étoiles">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rating-count">(203)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produit 3 : Diffuseur Rose & Bois de Santal -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1616485828792-c5b0bde01b7d?w=600&q=80"
+                alt="Diffuseur de parfum Rose & Bois de Santal — 100ml, durée 8 semaines"
+                class="product-card__image"
+                loading="lazy"
+                width="600"
+                height="600"
+              >
+              <button
+                class="product-card__quick-add"
+                data-product-id="3"
+                data-product-name="Diffuseur Rose &amp; Santal"
+                data-product-price="34.50"
+                aria-label="Ajouter Diffuseur Rose et Santal au panier — 34,50 €"
+              >
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span data-i18n="product.addToCart">Ajouter</span>
+              </button>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Diffuseur</p>
+              <h3 class="product-card__name">
+                <a href="produit.html?id=3" class="product-card__link">Rose & Bois de Santal</a>
+              </h3>
+              <p class="product-card__price">
+                <span class="sr-only">Prix :</span>
+                <strong>34,50 €</strong>
+              </p>
+              <div class="product-rating" role="img" aria-label="Note : 4,7 sur 5 étoiles">
+                <span class="stars" aria-hidden="true">★★★★☆</span>
+                <span class="rating-count">(89)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produit 4 : Coffret Découverte -->
+          <article class="product-card" role="listitem">
+            <div class="product-card__image-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1604519584232-c74b26c44f33?w=600&q=80"
+                alt="Coffret découverte 3 bougies artisanales — parfums assortis, idéal cadeau"
+                class="product-card__image"
+                loading="lazy"
+                width="600"
+                height="600"
+              >
+              <span class="product-badge product-badge--gift" aria-label="Idée cadeau">Gift</span>
+              <button
+                class="product-card__quick-add"
+                data-product-id="4"
+                data-product-name="Coffret D\u00e9couverte"
+                data-product-price="69.00"
+                aria-label="Ajouter Coffret Découverte au panier — 69,00 €"
+              >
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+                <span data-i18n="product.addToCart">Ajouter</span>
+              </button>
+            </div>
+            <div class="product-card__info">
+              <p class="product-card__category">Coffret</p>
+              <h3 class="product-card__name">
+                <a href="produit.html?id=4" class="product-card__link">Coffret Découverte</a>
+              </h3>
+              <p class="product-card__price">
+                <span class="sr-only">Prix :</span>
+                <strong>69,00 €</strong>
+                <del class="price-old" aria-label="Ancien prix 85 euros">85,00 €</del>
+              </p>
+              <div class="product-rating" role="img" aria-label="Note : 5 sur 5 étoiles">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span class="rating-count">(56)</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-footer">
+          <a href="boutique.html" class="btn btn--outline btn--large" data-i18n="home.featured.viewAll">
+            Voir toute la boutique
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION STORYTELLING ===== -->
+    <section class="brand-story" aria-labelledby="story-title">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-text">
+            <p class="story-eyebrow" data-i18n="home.story.eyebrow">Notre histoire</p>
+            <h2 id="story-title" class="story-title" data-i18n="home.story.title">
+              Chaque bougie, une intention
+            </h2>
+            <p class="story-body" data-i18n="home.story.body1">
+              Née en 2019 dans un atelier lyonnais, Lumière & Sens fabrique des bougies
+              et parfums d'intérieur à partir d'ingrédients 100% naturels, sourcés en
+              France et en Europe.
+            </p>
+            <p class="story-body" data-i18n="home.story.body2">
+              Chaque composition est pensée pour créer une atmosphère unique — du
+              cocon douillet de l'hiver aux fraîcheurs estivales.
+            </p>
+            <a href="about.html" class="btn btn--text" data-i18n="home.story.cta">
+              En savoir plus
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/>
+              </svg>
+            </a>
+          </div>
+          <div class="story-image">
+            <img
+              src="https://images.unsplash.com/photo-1547556397-40a43d552fc3?w=800&q=80"
+              alt="Atelier artisanal : mains versant de la cire dans un moule à bougie"
+              class="story-img"
+              loading="lazy"
+              width="800"
+              height="600"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION NEWSLETTER / MARKETING ===== -->
+    <section class="newsletter-section" aria-labelledby="newsletter-title">
+      <div class="container">
+        <div class="newsletter-box">
+          <div class="newsletter-text">
+            <h2 id="newsletter-title" data-i18n="newsletter.title">
+              -10% sur votre première commande
+            </h2>
+            <p data-i18n="newsletter.subtitle">
+              Inscrivez-vous à notre newsletter et recevez un code promo exclusif,
+              ainsi que nos actualités et inspirations.
+            </p>
+          </div>
+          <form
+            class="newsletter-form"
+            id="newsletter-form"
+            action="src/php/newsletter.php"
+            method="POST"
+            novalidate
+            aria-label="Formulaire d'inscription à la newsletter"
+          >
+            <!-- Champ caché anti-spam honeypot -->
+            <input type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="form-group">
+              <label for="newsletter-email" class="form-label" data-i18n="newsletter.label">
+                Votre adresse email
+              </label>
+              <div class="input-group">
+                <input
+                  type="email"
+                  id="newsletter-email"
+                  name="email"
+                  class="form-input"
+                  placeholder="votre@email.com"
+                  required
+                  autocomplete="email"
+                  aria-required="true"
+                  aria-describedby="newsletter-hint newsletter-error"
+                >
+                <button type="submit" class="btn btn--primary" data-i18n="newsletter.submit">
+                  Je m'inscris
+                </button>
+              </div>
+              <p id="newsletter-hint" class="form-hint" data-i18n="newsletter.hint">
+                Pas de spam. Désinscription en 1 clic.
+              </p>
+              <!-- Zone d'erreur — masquée par défaut, activée par JS -->
+              <p id="newsletter-error" class="form-error" role="alert" aria-live="polite" hidden></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AVIS CLIENTS (SOCIAL PROOF) ===== -->
+    <section class="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <h2 id="testimonials-title" class="section-title" data-i18n="home.testimonials.title">
+          Ce qu'ils en disent
+        </h2>
+        <div class="testimonials-grid" role="list">
+          <blockquote class="testimonial-card" role="listitem">
+            <p class="testimonial-text">
+              "Des bougies absolument magnifiques. La tenue des parfums est
+              exceptionnelle et le packaging est soigné."
+            </p>
+            <footer class="testimonial-footer">
+              <cite class="testimonial-author">Marie L., Lyon</cite>
+              <div role="img" aria-label="5 étoiles sur 5">
+                <span aria-hidden="true">★★★★★</span>
+              </div>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-card" role="listitem">
+            <p class="testimonial-text">
+              "J'ai commandé le coffret cadeau pour ma mère. Elle était ravie !
+              La livraison était super rapide."
+            </p>
+            <footer class="testimonial-footer">
+              <cite class="testimonial-author">Thomas R., Paris</cite>
+              <div role="img" aria-label="5 étoiles sur 5">
+                <span aria-hidden="true">★★★★★</span>
+              </div>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-card" role="listitem">
+            <p class="testimonial-text">
+              "Service client irréprochable. Un produit endommagé a été remplacé
+              sans aucune question en 48h."
+            </p>
+            <footer class="testimonial-footer">
+              <cite class="testimonial-author">Isabelle M., Bordeaux</cite>
+              <div role="img" aria-label="4 étoiles sur 5">
+                <span aria-hidden="true">★★★★☆</span>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       PIED DE PAGE
+       WCAG 4.1.2 : landmark footer
+  ====================================================== -->
+  <footer id="footer" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Colonne 1 : Marque -->
+        <div class="footer-brand">
+          <p class="footer-logo">Lumière & Sens</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            Bougies artisanales & parfums d'intérieur
+          </p>
+          <!-- Réseaux sociaux avec labels accessibles -->
+          <nav aria-label="Nos réseaux sociaux">
+            <ul class="social-links" role="list">
+              <li>
+                <a href="https://instagram.com/lumiereetsensfr" class="social-link" aria-label="Suivez-nous sur Instagram (nouvelle fenêtre)" target="_blank" rel="noopener noreferrer">
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://pinterest.com/lumiereetsensfr" class="social-link" aria-label="Suivez-nous sur Pinterest (nouvelle fenêtre)" target="_blank" rel="noopener noreferrer">
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.82.19-.78 1.27-5.39 1.27-5.39s-.32-.65-.32-1.61c0-1.5.87-2.63 1.96-2.63.92 0 1.37.69 1.37 1.53 0 .93-.59 2.32-.9 3.61-.26 1.08.53 1.95 1.58 1.95 1.9 0 3.2-2.42 3.2-5.27 0-2.17-1.46-3.79-4.1-3.79-2.99 0-4.84 2.24-4.84 4.74 0 .86.25 1.46.64 1.93.18.21.21.29.14.54-.05.18-.16.61-.2.78-.06.25-.26.34-.47.25-1.32-.54-1.94-2-1.94-3.64 0-2.69 2.27-5.93 6.77-5.93 3.61 0 6 2.62 6 5.44 0 3.72-2.06 6.51-5.11 6.51-1.02 0-1.99-.55-2.32-1.18l-.63 2.42c-.23.88-.85 1.98-1.27 2.65.96.29 1.97.44 3.02.44 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Colonne 2 : Navigation boutique -->
+        <nav aria-label="Navigation boutique" class="footer-nav">
+          <h3 class="footer-nav__title" data-i18n="footer.shop">Boutique</h3>
+          <ul role="list">
+            <li><a href="boutique.html?cat=bougies" data-i18n="nav.candles">Bougies</a></li>
+            <li><a href="boutique.html?cat=parfums" data-i18n="nav.perfumes">Parfums d'intérieur</a></li>
+            <li><a href="boutique.html?cat=coffrets" data-i18n="nav.giftsets">Coffrets cadeaux</a></li>
+            <li><a href="boutique.html?cat=nouveautes" data-i18n="nav.new">Nouveautés</a></li>
+            <li><a href="boutique.html?promo=1" data-i18n="footer.promo">Promotions</a></li>
+          </ul>
+        </nav>
+
+        <!-- Colonne 3 : Informations -->
+        <nav aria-label="Informations" class="footer-nav">
+          <h3 class="footer-nav__title" data-i18n="footer.info">Informations</h3>
+          <ul role="list">
+            <li><a href="about.html" data-i18n="nav.about">Notre histoire</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="livraison.html" data-i18n="footer.delivery">Livraison & retours</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="presse.html" data-i18n="footer.press">Espace presse</a></li>
+          </ul>
+        </nav>
+
+        <!-- Colonne 4 : Légal + paiements -->
+        <div class="footer-legal-col">
+          <nav aria-label="Mentions légales" class="footer-nav">
+            <h3 class="footer-nav__title" data-i18n="footer.legal">Légal</h3>
+            <ul role="list">
+              <li><a href="cgv.html" data-i18n="footer.cgv">CGV</a></li>
+              <li><a href="politique-confidentialite.html" data-i18n="footer.privacy">Confidentialité</a></li>
+              <li><a href="mentions-legales.html" data-i18n="footer.mentions">Mentions légales</a></li>
+              <li><a href="cookies.html" data-i18n="footer.cookies">Cookies</a></li>
+              <li><a href="accessibilite.html" data-i18n="footer.accessibility">Accessibilité</a></li>
+            </ul>
+          </nav>
+
+          <!-- Icônes modes de paiement -->
+          <div class="payment-methods" aria-label="Modes de paiement acceptés">
+            <p class="payment-title" data-i18n="footer.payment">Paiements sécurisés</p>
+            <ul class="payment-icons" role="list">
+              <li>
+                <img src="public/images/payment/visa.svg" alt="Visa" width="38" height="24" loading="lazy">
+              </li>
+              <li>
+                <img src="public/images/payment/mastercard.svg" alt="Mastercard" width="38" height="24" loading="lazy">
+              </li>
+              <li>
+                <img src="public/images/payment/paypal.svg" alt="PayPal" width="38" height="24" loading="lazy">
+              </li>
+              <li>
+                <img src="public/images/payment/ssl.svg" alt="Paiement SSL sécurisé" width="38" height="24" loading="lazy">
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="footer-year"></span> Lumière & Sens.
+          <span data-i18n="footer.rights">Tous droits réservés.</span>
+        </p>
+        <p class="footer-made" data-i18n="footer.made">Conçu et fabriqué en France 🇫🇷</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================
+       NOTIFICATION TOAST — feedback utilisateur (panier, etc.)
+       WCAG : aria-live="assertive" pour annonces importantes
+  ====================================================== -->
+  <div
+    id="toast-container"
+    class="toast-container"
+    aria-live="polite"
+    aria-atomic="false"
+    role="status"
+  ></div>
+
+  <!-- =====================================================
+       BANNIÈRE COOKIES — RGPD / CCPA / PIPEDA
+  ====================================================== -->
+  <div
+    id="cookie-banner"
+    class="cookie-banner"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="cookie-title"
+    aria-describedby="cookie-desc"
+    hidden
+  >
+    <div class="cookie-banner__content">
+      <p id="cookie-title" class="cookie-banner__title" data-i18n="cookie.title">🍪 Gestion des cookies</p>
+      <p id="cookie-desc" class="cookie-banner__text" data-i18n="cookie.text">
+        Nous utilisons des cookies pour améliorer votre expérience d'achat.
+        Conformément au RGPD, vous pouvez accepter ou refuser.
+      </p>
+      <div class="cookie-banner__actions">
+        <button id="cookie-accept" class="btn btn--primary btn--small" data-i18n="cookie.accept">
+          Tout accepter
+        </button>
+        <button id="cookie-customize" class="btn btn--ghost btn--small" data-i18n="cookie.customize">
+          Personnaliser
+        </button>
+        <button id="cookie-reject" class="btn btn--text btn--small" data-i18n="cookie.reject">
+          Tout refuser
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       FILTRES SVG POUR MODE DALTONIEN
+       Appliqués sur le body via classe CSS
+  ====================================================== -->
+  <svg class="color-filters" aria-hidden="true" style="position:absolute;width:0;height:0;">
+    <defs>
+      <!-- Filtre deutéranopie (daltonisme rouge-vert le plus courant) -->
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="
+          0.625 0.375 0     0 0
+          0.7   0.3   0     0 0
+          0     0.3   0.7   0 0
+          0     0     0     1 0
+        "/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Scripts JavaScript compilés depuis TypeScript -->
+  <!-- app.js contient : i18n, accessibilité, panier, navigation burger -->
+  <script src="public/js/app.js" defer></script>
+</body>
+</html>

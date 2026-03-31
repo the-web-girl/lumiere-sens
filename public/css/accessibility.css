@@ -1,0 +1,363 @@
+/* =====================================================
+   accessibility.css — Lumière & Sens
+   Styles dédiés à l'accessibilité WCAG 2.1 niveau AA
+   Conformité US/Canada : ADA, Section 508, AODA (Ontario)
+   ===================================================== */
+
+/* =====================================================
+   UTILITAIRES VISUELLEMENT CACHÉS
+   sr-only : visible pour les lecteurs d'écran,
+   invisible à l'écran. NE PAS utiliser display:none
+   ou visibility:hidden (masque des lecteurs d'écran)
+   ===================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Variante : visible au focus (pour les skip links) */
+.sr-only-focusable:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* =====================================================
+   SKIP LINKS — Contourner les blocs répétitifs
+   WCAG 2.4.1 : obligatoire pour navigation clavier
+   Apparaissent au focus clavier en haut de page
+   ===================================================== */
+.skip-links {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-a11y);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.skip-link {
+  /* Masqué jusqu'au focus */
+  position: absolute;
+  transform: translateY(-100%);
+  background: var(--color-accent);
+  color: #fff;
+  padding: var(--space-3) var(--space-6);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  transition: transform var(--transition-fast);
+  /* Focus ring visible même transformé */
+  outline-offset: 0;
+}
+
+/* Au focus clavier : apparaît visuellement */
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--color-focus);
+}
+
+/* =====================================================
+   BARRE D'ACCESSIBILITÉ — Toujours visible
+   Positionnée en haut, sous les skip links
+   ===================================================== */
+.accessibility-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-a11y);
+  background: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--space-2) 0;
+}
+
+.accessibility-bar__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Boutons d'accessibilité */
+.a11y-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-family: var(--font-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  /* Taille minimale cliquable WCAG 2.5.5 : 44x44px */
+  min-height: 36px;
+  min-width: 56px;
+}
+
+.a11y-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-bg-alt);
+}
+
+/* État actif (aria-pressed="true") */
+.a11y-btn[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.a11y-btn[aria-pressed="true"]:hover {
+  background: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  color: #fff;
+}
+
+/* =====================================================
+   FOCUS VISIBLE — WCAG 2.4.7
+   Outline sur TOUS les éléments interactifs au focus
+   clavier. Important pour les utilisateurs ne pouvant
+   pas utiliser la souris.
+   ===================================================== */
+
+/* Focus général */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Sur fond sombre : focus blanc */
+.hero a:focus-visible,
+.hero button:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* =====================================================
+   COULEUR DALTONISME — filtre appliqué au body
+   ===================================================== */
+.mode-colorblind body,
+body.mode-colorblind {
+  filter: url(#deuteranopia-filter);
+}
+
+/* Renforcer les contrastes en mode daltonien : 
+   ne pas utiliser la couleur seule pour transmettre l'info */
+.mode-colorblind .product-badge--new::after {
+  content: ' (Nouveau)';
+}
+
+.mode-colorblind .product-badge--best::after {
+  content: ' (★)';
+}
+
+/* =====================================================
+   TEXTE DYSLEXIQUE — Police OpenDyslexic
+   ===================================================== */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@latest/open-dyslexic-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@latest/open-dyslexic-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Application de la police dyslexique */
+.mode-dyslexia body,
+.mode-dyslexia h1,
+.mode-dyslexia h2,
+.mode-dyslexia h3,
+.mode-dyslexia p,
+.mode-dyslexia a,
+.mode-dyslexia button,
+.mode-dyslexia input,
+.mode-dyslexia label {
+  font-family: 'OpenDyslexic', sans-serif !important;
+  line-height: 1.8 !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.15em !important;
+}
+
+/* =====================================================
+   LIENS — WCAG 1.4.1 : pas de couleur seule
+   Les liens doivent être différenciés autrement que
+   par la couleur (soulignement, icône, etc.)
+   ===================================================== */
+.content-area a,
+.footer-nav a,
+p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--color-accent);
+}
+
+.content-area a:hover,
+.footer-nav a:hover,
+p a:hover {
+  text-decoration: none;
+  color: var(--color-accent-dark);
+}
+
+/* =====================================================
+   FORMULAIRES ACCESSIBLES
+   WCAG 1.3.1, 3.3.1, 3.3.2
+   ===================================================== */
+
+/* Label toujours visible (jamais remplacé par placeholder seul) */
+.form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+
+.form-label .required {
+  color: var(--color-error);
+  margin-left: 2px;
+  /* WCAG : indiquer les champs obligatoires */
+}
+
+/* Champs de saisie */
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast);
+  /* Hauteur min pour taille de cible WCAG 2.5.5 */
+  min-height: 44px;
+}
+
+.form-input:hover,
+.form-select:hover {
+  border-color: var(--color-accent-light);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(139, 111, 92, 0.2);
+  outline: none; /* Remplacé par box-shadow */
+}
+
+/* État erreur — WCAG 3.3.1 : identification de l'erreur */
+.form-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background: rgba(155, 58, 58, 0.04);
+}
+
+/* Message d'erreur — rouge accessible (ratio > 4.5:1) */
+.form-error {
+  color: var(--color-error);
+  font-size: var(--text-sm);
+  margin-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.form-error::before {
+  content: '⚠';
+  font-size: 1em;
+}
+
+/* Aide contextuelle */
+.form-hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  margin-top: var(--space-2);
+}
+
+/* =====================================================
+   TAILLE DES CIBLES CLIQUABLES — WCAG 2.5.5
+   Minimum 44x44px pour tous les éléments interactifs
+   (boutons, liens de navigation, icônes)
+   ===================================================== */
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================================================
+   LIVE REGIONS — WCAG 4.1.3
+   Pour les mises à jour dynamiques du panier, les
+   messages de confirmation, les erreurs de formulaire
+   ===================================================== */
+[aria-live] {
+  /* Pas de styles spécifiques nécessaires,
+     juste s'assurer qu'il n'est pas hidden */
+}
+
+/* =====================================================
+   HAUTE VISIBILITÉ — contraste renforcé si demandé
+   WCAG 1.4.6 : contraste rehaussé (7:1)
+   ===================================================== */
+@media (forced-colors: active) {
+  /* Windows High Contrast Mode */
+  .btn--primary {
+    border: 2px solid ButtonText;
+  }
+  
+  .product-badge {
+    border: 1px solid ButtonText;
+  }
+
+  .a11y-btn[aria-pressed="true"] {
+    border: 3px solid ButtonText;
+  }
+}
+
+/* =====================================================
+   ANIMATION RÉDUITE — WCAG 2.3.3
+   Respecte prefers-reduced-motion (déjà dans reset.css)
+   mais aussi pour les animations JavaScript
+   ===================================================== */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}

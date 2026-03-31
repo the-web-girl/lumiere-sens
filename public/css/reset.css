@@ -1,0 +1,105 @@
+/* =====================================================
+   reset.css — Lumière & Sens
+   Remise à zéro des styles navigateur pour cohérence
+   cross-browser (Chrome, Firefox, Safari, Edge)
+   ===================================================== */
+
+/* Box-sizing universel : les padding/border n'agrandissent pas les éléments */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Racine HTML : taille de base pour les calculs rem */
+html {
+  font-size: 100%; /* = 16px par défaut navigateur */
+  scroll-behavior: smooth;
+  /* WCAG 1.4.12 : l'espacement de texte peut être changé par l'utilisateur */
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Respect des préférences d'animation (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Images et médias responsives par défaut */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Formulaires : héritent de la police (non-héritage par défaut) */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Pas de débordement de texte dans les titres */
+p,
+h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Reset des listes non ordonnées dans la navigation */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* Liens héritent de la couleur courante par défaut */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Boutons : reset complet */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* WCAG 2.4.7 : Focus visible TOUJOURS pour éléments interactifs */
+:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Supprimer outline uniquement pour navigation souris (pas clavier) */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

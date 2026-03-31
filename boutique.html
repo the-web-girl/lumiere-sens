@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <meta name="description" content="Boutique Lumière & Sens — Bougies artisanales et parfums d'intérieur. Commandez en ligne.">
+  <title>Boutique — Lumière & Sens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="public/css/reset.css">
+  <link rel="stylesheet" href="public/css/variables.css">
+  <link rel="stylesheet" href="public/css/accessibility.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <link rel="stylesheet" href="public/css/components.css">
+  <link rel="stylesheet" href="public/css/pages/shop.css">
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+</head>
+<body data-lang="fr">
+
+  <!-- Skip Links -->
+  <div class="skip-links" role="navigation" aria-label="Liens de navigation rapide">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <a href="#filters" class="skip-link">Aller aux filtres</a>
+  </div>
+
+  <!-- Barre accessibilité -->
+  <div class="accessibility-bar" role="toolbar" aria-label="Options d'accessibilité">
+    <div class="accessibility-bar__inner">
+      <button id="btn-dyslexia" class="a11y-btn" aria-pressed="false" title="Police dyslexique">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h8m-8 6h16"/></svg>
+        <span class="a11y-btn__label">Dys</span>
+      </button>
+      <button id="btn-zoom" class="a11y-btn" aria-pressed="false" title="Agrandir le texte" data-zoom-level="0">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span class="a11y-btn__label">A+</span>
+      </button>
+      <button id="btn-colorblind" class="a11y-btn" aria-pressed="false" title="Mode daltonien">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/></svg>
+        <span class="a11y-btn__label">👁</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- En-tête identique à index.html (voir index.html pour commentaires) -->
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="site-logo" aria-label="Lumière & Sens — Retour à l'accueil">
+          <span class="logo-accent" aria-hidden="true">L&S</span>
+          <span class="logo-full">Lumière <em>&</em> Sens</span>
+        </a>
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Navigation principale">
+          <button class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu de navigation">
+            <span class="burger-bar" aria-hidden="true"></span>
+            <span class="burger-bar" aria-hidden="true"></span>
+            <span class="burger-bar" aria-hidden="true"></span>
+          </button>
+          <ul class="nav-menu" id="nav-menu" role="list">
+            <li><a href="index.html" class="nav-link" data-i18n="nav.home">Accueil</a></li>
+            <li><a href="boutique.html" class="nav-link active" aria-current="page" data-i18n="nav.shop">Boutique</a></li>
+            <li class="nav-item--dropdown">
+              <button class="nav-link nav-link--dropdown" aria-expanded="false" aria-haspopup="true" data-i18n="nav.collections">Collections <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></button>
+              <ul class="dropdown-menu" role="list">
+                <li><a href="boutique.html?cat=bougies">Bougies</a></li>
+                <li><a href="boutique.html?cat=parfums">Parfums d'intérieur</a></li>
+                <li><a href="boutique.html?cat=coffrets">Coffrets cadeaux</a></li>
+                <li><a href="boutique.html?cat=nouveautes">Nouveautés</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html" class="nav-link" data-i18n="nav.about">Notre histoire</a></li>
+            <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <div class="lang-switcher" role="navigation" aria-label="Changer de langue">
+            <button class="lang-btn" aria-expanded="false" aria-haspopup="listbox" id="lang-btn"><span id="lang-current">FR</span><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></button>
+            <ul class="lang-dropdown" role="listbox" aria-labelledby="lang-btn" id="lang-dropdown">
+              <li role="option" aria-selected="true"><button data-lang="fr">Français</button></li>
+              <li role="option" aria-selected="false"><button data-lang="en">English</button></li>
+              <li role="option" aria-selected="false"><button data-lang="de">Deutsch</button></li>
+            </ul>
+          </div>
+          <button class="icon-btn" id="search-btn" aria-label="Rechercher un produit"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+          <a href="compte.html" class="icon-btn" aria-label="Mon compte"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+          <a href="panier.html" class="icon-btn cart-btn" aria-label="Panier — 0 articles"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge" id="cart-count" aria-live="polite" aria-atomic="true">0</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+
+    <!-- Fil d'Ariane — WCAG 2.4.8 + SEO -->
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <div class="container">
+        <ol class="breadcrumb__list" role="list">
+          <li><a href="index.html">Accueil</a></li>
+          <li aria-hidden="true"><span>›</span></li>
+          <li aria-current="page" id="breadcrumb-current">Boutique</li>
+        </ol>
+      </div>
+    </nav>
+
+    <div class="shop-layout">
+      <div class="container">
+        <div class="shop-inner">
+
+          <!-- ====================================
+               PANNEAU FILTRES LATÉRAL
+               Accessible : region + aria-labelledby
+          ===================================== -->
+          <aside
+            id="filters"
+            class="shop-filters"
+            role="complementary"
+            aria-labelledby="filters-title"
+          >
+            <div class="filters-header">
+              <h2 id="filters-title" class="filters-title">Filtrer</h2>
+              <!-- Bouton reset filtres -->
+              <button id="reset-filters" class="btn btn--text btn--small" aria-label="Effacer tous les filtres">
+                Effacer tout
+              </button>
+            </div>
+
+            <!-- Filtre catégorie -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__title">Catégorie</legend>
+              <div class="filter-options">
+                <label class="filter-checkbox">
+                  <input type="radio" name="category" value="" checked>
+                  <span>Tout voir</span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="radio" name="category" value="bougies">
+                  <span>Bougies <span class="filter-count" aria-label="6 produits">(6)</span></span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="radio" name="category" value="parfums">
+                  <span>Parfums d'intérieur <span class="filter-count">(4)</span></span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="radio" name="category" value="coffrets">
+                  <span>Coffrets <span class="filter-count">(3)</span></span>
+                </label>
+                <label class="filter-checkbox">
+                  <input type="radio" name="category" value="nouveautes">
+                  <span>Nouveautés <span class="filter-count">(2)</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Filtre prix -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__title">Prix</legend>
+              <div class="price-range">
+                <div class="price-inputs">
+                  <div class="price-input-wrap">
+                    <label for="price-min" class="form-label">Min (€)</label>
+                    <input type="number" id="price-min" class="form-input price-input" value="0" min="0" max="200" step="5" aria-label="Prix minimum en euros">
+                  </div>
+                  <span class="price-separator" aria-hidden="true">—</span>
+                  <div class="price-input-wrap">
+                    <label for="price-max" class="form-label">Max (€)</label>
+                    <input type="number" id="price-max" class="form-input price-input" value="150" min="0" max="200" step="5" aria-label="Prix maximum en euros">
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Filtre disponibilité -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__title">Disponibilité</legend>
+              <label class="filter-checkbox">
+                <input type="checkbox" name="availability" value="in_stock" id="filter-instock">
+                <span>En stock uniquement</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="checkbox" name="availability" value="on_sale" id="filter-sale">
+                <span>En promotion</span>
+              </label>
+            </fieldset>
+
+            <!-- Filtre note client -->
+            <fieldset class="filter-group">
+              <legend class="filter-group__title">Note client</legend>
+              <label class="filter-checkbox">
+                <input type="radio" name="rating" value="">
+                <span>Toutes les notes</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="radio" name="rating" value="4">
+                <span aria-label="4 étoiles et plus">★★★★☆ et plus</span>
+              </label>
+              <label class="filter-checkbox">
+                <input type="radio" name="rating" value="5">
+                <span aria-label="5 étoiles uniquement">★★★★★ uniquement</span>
+              </label>
+            </fieldset>
+          </aside>
+
+          <!-- ====================================
+               CONTENU PRINCIPAL BOUTIQUE
+          ===================================== -->
+          <section class="shop-content" aria-labelledby="shop-title">
+
+            <!-- En-tête section boutique -->
+            <div class="shop-header">
+              <div class="shop-header__left">
+                <h1 id="shop-title" class="shop-title">Boutique</h1>
+                <!-- Compteur résultats — mis à jour dynamiquement -->
+                <p class="shop-count" id="products-count" aria-live="polite" aria-atomic="true">
+                  <span id="count-number">8</span> produits
+                </p>
+              </div>
+              <div class="shop-header__right">
+                <!-- Tri -->
+                <div class="sort-select-wrap">
+                  <label for="sort-select" class="form-label sr-only">Trier les produits</label>
+                  <select id="sort-select" class="form-select sort-select" aria-label="Trier les produits par">
+                    <option value="popular">Plus populaires</option>
+                    <option value="newest">Nouveautés</option>
+                    <option value="price_asc">Prix croissant</option>
+                    <option value="price_desc">Prix décroissant</option>
+                    <option value="rating">Mieux notés</option>
+                  </select>
+                </div>
+
+                <!-- Vue grille / liste -->
+                <div class="view-toggle" role="group" aria-label="Mode d'affichage">
+                  <button class="view-btn active" id="view-grid" aria-pressed="true" aria-label="Vue en grille">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                      <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                  </button>
+                  <button class="view-btn" id="view-list" aria-pressed="false" aria-label="Vue en liste">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+                      <line x1="8" y1="18" x2="21" y2="18"/>
+                      <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+                      <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Bouton filtre mobile -->
+                <button class="btn btn--ghost btn--small mobile-filters-btn" id="open-filters" aria-expanded="false" aria-controls="filters">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/>
+                    <line x1="4" y1="18" x2="11" y2="18"/>
+                  </svg>
+                  Filtres
+                </button>
+              </div>
+            </div>
+
+            <!-- Grille de produits — chargement dynamique via PHP/JS -->
+            <div
+              class="products-grid"
+              id="products-grid"
+              role="list"
+              aria-label="Liste des produits"
+              aria-busy="false"
+            >
+              <!-- Les produits sont injectés ici par shop.ts -->
+              <!-- Placeholder skeleton pendant le chargement -->
+              <div class="product-skeleton" aria-hidden="true"></div>
+              <div class="product-skeleton" aria-hidden="true"></div>
+              <div class="product-skeleton" aria-hidden="true"></div>
+              <div class="product-skeleton" aria-hidden="true"></div>
+            </div>
+
+            <!-- Message aucun résultat -->
+            <div id="no-results" class="no-results" hidden role="status" aria-live="polite">
+              <svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <p>Aucun produit ne correspond à vos critères.</p>
+              <button class="btn btn--outline" id="reset-filters-2">Réinitialiser les filtres</button>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination" aria-label="Pagination des produits" id="pagination">
+              <button class="pagination__btn" id="prev-page" aria-label="Page précédente" disabled>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+              </button>
+              <div class="pagination__pages" id="pagination-pages" role="list" aria-label="Pages"></div>
+              <button class="pagination__btn" id="next-page" aria-label="Page suivante">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+              </button>
+            </nav>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer identique à index.html -->
+  <footer id="footer" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;margin-top:0">
+        <p>&copy; <span id="footer-year"></span> Lumière & Sens. Tous droits réservés.</p>
+        <p>Conçu et fabriqué en France 🇫🇷</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false" role="status"></div>
+
+  <svg class="color-filters" aria-hidden="true" style="position:absolute;width:0;height:0;">
+    <defs>
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="public/js/app.js" defer></script>
+  <script src="public/js/shop.js" defer></script>
+</body>
+</html>

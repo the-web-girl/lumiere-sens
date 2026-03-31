@@ -1,0 +1,216 @@
+# =====================================================
+# .htaccess — Lumière & Sens
+# Configuration Apache pour hébergement IONOS
+#
+# Ce fichier est CRITIQUE pour :
+# 1. La sécurité (protéger les fichiers sensibles)
+# 2. Les performances (compression + cache navigateur)
+# 3. Le SEO (redirections, URLs propres)
+# 4. La haute charge (headers de cache agressifs)
+#
+# Compatible : Apache 2.4 (IONOS mutualisé)
+# =====================================================
+
+Options -Indexes
+Options -MultiViews
+
+# =====================================================
+# MOD_REWRITE — URLs propres et redirections
+# =====================================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # ---- FORCER HTTPS (SSL) ----
+    # DÉCOMMENTER après avoir configuré le certificat SSL sur IONOS
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # ---- Supprimer le www ----
+    # RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    # RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+    # ---- Protéger les fichiers PHP sensibles (ne pas y accéder directement) ----
+    RewriteRule ^src/php/db\.php$ - [F,L]
+    RewriteRule ^src/php/cache\.php$ - [F,L]
+    RewriteRule ^src/sql/ - [F,L]
+
+    # ---- API PHP : routes propres ----
+    # /api/products → src/php/products.php
+    RewriteRule ^api/products/?$ src/php/products.php [QSA,L]
+    RewriteRule ^api/checkout/?$ src/php/checkout.php [QSA,L]
+    RewriteRule ^api/newsletter/?$ src/php/newsletter.php [QSA,L]
+    RewriteRule ^api/search/?$ src/php/products.php?action=search [QSA,L]
+    RewriteRule ^api/stock/?$ src/php/stock.php [QSA,L]
+
+    # ---- Page 404 personnalisée ----
+    ErrorDocument 404 /404.html
+    ErrorDocument 500 /500.html
+    ErrorDocument 503 /503.html
+</IfModule>
+
+# =====================================================
+# COMPRESSION GZIP — réduit la taille des transferts
+# Critique pour les mobiles et connexions lentes
+# =====================================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE application/x-font-ttf
+    AddOutputFilterByType DEFLATE application/x-font-woff
+    AddOutputFilterByType DEFLATE font/woff2
+
+    # Désactiver pour les images (déjà compressées)
+    SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|webp|ico)$ no-gzip dont-vary
+</IfModule>
+
+# =====================================================
+# CACHE NAVIGATEUR — réduit les requêtes répétées
+# CRITIQUE pour haute charge : évite de re-télécharger
+# les ressources statiques à chaque visite
+# =====================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    # Images : 1 an (immuables une fois déployées)
+    ExpiresByType image/jpeg         "access plus 1 year"
+    ExpiresByType image/png          "access plus 1 year"
+    ExpiresByType image/webp         "access plus 1 year"
+    ExpiresByType image/gif          "access plus 1 year"
+    ExpiresByType image/svg+xml      "access plus 1 year"
+    ExpiresByType image/x-icon       "access plus 1 year"
+
+    # Fonts : 1 an
+    ExpiresByType font/woff2         "access plus 1 year"
+    ExpiresByType font/woff          "access plus 1 year"
+    ExpiresByType application/x-font-ttf "access plus 1 year"
+
+    # CSS et JS : 1 mois (avec cache-busting par nom de fichier)
+    ExpiresByType text/css           "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript    "access plus 1 month"
+
+    # HTML : pas de cache (pour voir les mises à jour)
+    ExpiresByType text/html          "access plus 0 seconds"
+
+    # JSON API : 5 minutes
+    ExpiresByType application/json   "access plus 5 minutes"
+</IfModule>
+
+# =====================================================
+# HEADERS DE SÉCURITÉ
+# WCAG et bonnes pratiques de sécurité web
+# =====================================================
+<IfModule mod_headers.c>
+    # Protection XSS
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Empêcher le sniffing de type MIME
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Empêcher l'intégration en iframe (clickjacking)
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Forcer HTTPS (à activer après mise en place SSL)
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Référence sécurisée
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Permissions API (pas de géoloc, micro, caméra non sollicités)
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # Content Security Policy — ADAPTÉ pour Stripe et PayPal
+    # Décommenter et ajuster selon vos besoins
+    # Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://js.stripe.com https://www.paypal.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; frame-src https://js.stripe.com https://www.paypal.com; connect-src 'self' https://api.stripe.com"
+
+    # Cache-Control pour HTML (toujours à jour)
+    <FilesMatch "\.(html|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+    </FilesMatch>
+
+    # Cache long pour assets statiques versionnés
+    <FilesMatch "\.(css|js|woff2|woff|ttf|png|jpg|jpeg|webp|svg|ico|gif)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# =====================================================
+# TYPES MIME — s'assurer que les fichiers sont servis
+# avec le bon type (important pour WebFonts, SVG)
+# =====================================================
+<IfModule mod_mime.c>
+    AddType application/javascript    .js
+    AddType text/css                  .css
+    AddType image/svg+xml             .svg
+    AddType font/woff2                .woff2
+    AddType font/woff                 .woff
+    AddType application/json          .json
+    AddType image/webp                .webp
+</IfModule>
+
+# =====================================================
+# PROTECTION DES FICHIERS SENSIBLES
+# Ces fichiers ne doivent JAMAIS être accessibles
+# directement depuis le navigateur
+# =====================================================
+
+# Protéger .env (configuration base de données)
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protéger les fichiers de config PHP
+<FilesMatch "(db|config|env|composer)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protéger les fichiers SQL
+<Files "*.sql">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protéger les fichiers log
+<Files "*.log">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Protéger composer.json
+<Files "composer.json">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# =====================================================
+# PROTECTION DOSSIERS SENSIBLES
+# =====================================================
+<IfModule mod_rewrite.c>
+    # Bloquer accès direct au dossier SQL
+    RewriteRule ^src/sql/ - [F,L]
+    # Bloquer vendor (Composer)
+    RewriteRule ^vendor/ - [F,L]
+</IfModule>
+
+# =====================================================
+# LIMITE DE TAILLE DES UPLOADS
+# Pour les images produits uploadées dans l'admin
+# =====================================================
+php_value upload_max_filesize 8M
+php_value post_max_size 10M
+php_value max_execution_time 30
+php_value memory_limit 128M
+
+# =====================================================
+# CHARSET PAR DÉFAUT
+# =====================================================
+AddDefaultCharset UTF-8

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Commande — Lumière & Sens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="public/css/reset.css">
+  <link rel="stylesheet" href="public/css/variables.css">
+  <link rel="stylesheet" href="public/css/accessibility.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <link rel="stylesheet" href="public/css/components.css">
+  <link rel="stylesheet" href="public/css/pages/checkout.css">
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+  <!-- Stripe.js chargé uniquement sur la page checkout -->
+  <script src="https://js.stripe.com/v3/" defer></script>
+  <!-- PayPal SDK — remplacer YOUR_CLIENT_ID -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=EUR&locale=fr_FR" defer></script>
+</head>
+<body data-lang="fr">
+
+  <div class="skip-links" role="navigation" aria-label="Navigation rapide">
+    <a href="#main-content" class="skip-link">Aller au contenu</a>
+  </div>
+
+  <div class="accessibility-bar" role="toolbar" aria-label="Options d'accessibilité">
+    <div class="accessibility-bar__inner">
+      <button id="btn-dyslexia" class="a11y-btn" aria-pressed="false" title="Police dyslexique"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h8m-8 6h16"/></svg><span class="a11y-btn__label">Dys</span></button>
+      <button id="btn-zoom" class="a11y-btn" aria-pressed="false" title="Zoom"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span class="a11y-btn__label">A+</span></button>
+      <button id="btn-colorblind" class="a11y-btn" aria-pressed="false" title="Daltonien"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/></svg><span class="a11y-btn__label">👁</span></button>
+    </div>
+  </div>
+
+  <!-- En-tête simplifié (checkout sans menu pour éviter distraction) -->
+  <header class="checkout-header" role="banner">
+    <div class="container">
+      <div class="checkout-header__inner">
+        <a href="index.html" class="site-logo" aria-label="Lumière & Sens — Retour à l'accueil">
+          <span class="logo-full">Lumière <em>&</em> Sens</span>
+        </a>
+        <!-- Étapes -->
+        <nav class="checkout-steps" aria-label="Étapes de commande">
+          <ol class="steps-list" role="list">
+            <li class="step"><a href="panier.html"><span class="step-number">1</span><span class="step-label">Panier</span></a></li>
+            <li class="step step--active" aria-current="step"><span class="step-number">2</span><span class="step-label">Livraison & Paiement</span></li>
+            <li class="step"><span class="step-number">3</span><span class="step-label">Confirmation</span></li>
+          </ol>
+        </nav>
+        <!-- Badges sécurité -->
+        <div class="checkout-security" aria-label="Paiement sécurisé SSL">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Paiement sécurisé SSL
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div class="checkout-layout">
+
+        <!-- ====== FORMULAIRE CHECKOUT ====== -->
+        <div class="checkout-form-section">
+
+          <!-- Formulaire principal — novalidate car on valide en JS/PHP -->
+          <form id="checkout-form" novalidate aria-label="Formulaire de commande">
+
+            <!-- Champ CSRF caché (généré par PHP) -->
+            <input type="hidden" name="csrf_token" id="csrf-token" value="">
+            <input type="hidden" name="lang" value="fr">
+
+            <!-- ---- Section 1 : Infos client ---- -->
+            <fieldset class="checkout-section">
+              <legend class="checkout-section__title">
+                <span class="section-num" aria-hidden="true">1</span>
+                Vos coordonnées
+              </legend>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="first-name" class="form-label">
+                    Prénom <span class="required" aria-label="champ obligatoire">*</span>
+                  </label>
+                  <input type="text" id="first-name" name="first_name" class="form-input"
+                    autocomplete="given-name" required aria-required="true"
+                    aria-describedby="first-name-error">
+                  <p id="first-name-error" class="form-error" role="alert" hidden></p>
+                </div>
+                <div class="form-group">
+                  <label for="last-name" class="form-label">
+                    Nom <span class="required" aria-label="champ obligatoire">*</span>
+                  </label>
+                  <input type="text" id="last-name" name="last_name" class="form-input"
+                    autocomplete="family-name" required aria-required="true"
+                    aria-describedby="last-name-error">
+                  <p id="last-name-error" class="form-error" role="alert" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">
+                  Adresse email <span class="required" aria-label="champ obligatoire">*</span>
+                </label>
+                <input type="email" id="email" name="email" class="form-input"
+                  autocomplete="email" required aria-required="true"
+                  aria-describedby="email-error email-hint">
+                <p id="email-hint" class="form-hint">La confirmation de commande sera envoyée à cette adresse.</p>
+                <p id="email-error" class="form-error" role="alert" hidden></p>
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">
+                  Téléphone <span style="color:var(--color-text-disabled);font-weight:300">(optionnel)</span>
+                </label>
+                <input type="tel" id="phone" name="phone" class="form-input"
+                  autocomplete="tel" aria-describedby="phone-hint">
+                <p id="phone-hint" class="form-hint">Pour le suivi de livraison uniquement.</p>
+              </div>
+            </fieldset>
+
+            <!-- ---- Section 2 : Adresse livraison ---- -->
+            <fieldset class="checkout-section">
+              <legend class="checkout-section__title">
+                <span class="section-num" aria-hidden="true">2</span>
+                Adresse de livraison
+              </legend>
+
+              <div class="form-group">
+                <label for="ship-address" class="form-label">
+                  Adresse <span class="required" aria-label="champ obligatoire">*</span>
+                </label>
+                <input type="text" id="ship-address" name="shipping_address[address]" class="form-input"
+                  autocomplete="shipping street-address" required aria-required="true"
+                  placeholder="12 rue des Fleurs">
+              </div>
+
+              <div class="form-group">
+                <label for="ship-address2" class="form-label">
+                  Complément d'adresse <span style="color:var(--color-text-disabled);font-weight:300">(optionnel)</span>
+                </label>
+                <input type="text" id="ship-address2" name="shipping_address[address2]" class="form-input"
+                  autocomplete="shipping address-line2"
+                  placeholder="Appartement, bâtiment, étage...">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="ship-zip" class="form-label">
+                    Code postal <span class="required" aria-label="champ obligatoire">*</span>
+                  </label>
+                  <input type="text" id="ship-zip" name="shipping_address[zip]" class="form-input"
+                    autocomplete="shipping postal-code" required aria-required="true"
+                    inputmode="numeric" maxlength="10">
+                </div>
+                <div class="form-group">
+                  <label for="ship-city" class="form-label">
+                    Ville <span class="required" aria-label="champ obligatoire">*</span>
+                  </label>
+                  <input type="text" id="ship-city" name="shipping_address[city]" class="form-input"
+                    autocomplete="shipping address-level2" required aria-required="true">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ship-country" class="form-label">
+                  Pays <span class="required" aria-label="champ obligatoire">*</span>
+                </label>
+                <select id="ship-country" name="shipping_address[country]" class="form-select"
+                  autocomplete="shipping country" required aria-required="true"
+                  aria-describedby="shipping-cost-info">
+                  <option value="">— Sélectionner —</option>
+                  <optgroup label="Europe">
+                    <option value="FR" selected>France</option>
+                    <option value="BE">Belgique</option>
+                    <option value="CH">Suisse</option>
+                    <option value="LU">Luxembourg</option>
+                    <option value="DE">Allemagne</option>
+                    <option value="ES">Espagne</option>
+                    <option value="IT">Italie</option>
+                    <option value="NL">Pays-Bas</option>
+                    <option value="AT">Autriche</option>
+                    <option value="PT">Portugal</option>
+                  </optgroup>
+                  <optgroup label="Amérique du Nord">
+                    <option value="CA">Canada</option>
+                    <option value="US">États-Unis</option>
+                  </optgroup>
+                  <optgroup label="Monde">
+                    <option value="OTHER">Autre pays</option>
+                  </optgroup>
+                </select>
+                <!-- Info frais de livraison calculés dynamiquement -->
+                <p id="shipping-cost-info" class="form-hint" aria-live="polite">
+                  France : livraison offerte dès 50€, sinon 4,90€
+                </p>
+              </div>
+
+              <!-- Option adresse de facturation différente -->
+              <label class="filter-checkbox" style="margin-top:var(--space-3)">
+                <input type="checkbox" id="diff-billing" name="diff_billing">
+                <span>Adresse de facturation différente</span>
+              </label>
+
+              <!-- Section facturation (masquée par défaut) -->
+              <div id="billing-section" hidden aria-hidden="true">
+                <p style="font-weight:var(--weight-semi);margin:var(--space-5) 0 var(--space-3);font-size:var(--text-sm)">
+                  Adresse de facturation
+                </p>
+                <div class="form-group">
+                  <label for="bill-address" class="form-label">Adresse</label>
+                  <input type="text" id="bill-address" name="billing_address[address]" class="form-input" autocomplete="billing street-address">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="bill-zip" class="form-label">Code postal</label>
+                    <input type="text" id="bill-zip" name="billing_address[zip]" class="form-input" autocomplete="billing postal-code">
+                  </div>
+                  <div class="form-group">
+                    <label for="bill-city" class="form-label">Ville</label>
+                    <input type="text" id="bill-city" name="billing_address[city]" class="form-input" autocomplete="billing address-level2">
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- ---- Section 3 : Méthode de paiement ---- -->
+            <fieldset class="checkout-section">
+              <legend class="checkout-section__title">
+                <span class="section-num" aria-hidden="true">3</span>
+                Mode de paiement
+              </legend>
+
+              <!-- Choix du mode -->
+              <div class="payment-methods-choice" role="group" aria-label="Choisir un mode de paiement">
+
+                <label class="payment-method-option" id="method-stripe-label">
+                  <input type="radio" name="payment_method" value="stripe" checked
+                    aria-describedby="stripe-desc">
+                  <div class="payment-method-content">
+                    <div class="payment-method-icons" aria-hidden="true">
+                      <svg width="32" height="20" viewBox="0 0 38 24" fill="none"><rect width="38" height="24" rx="4" fill="#1A1F71"/><text x="50%" y="16" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="Arial">VISA</text></svg>
+                      <svg width="32" height="20" viewBox="0 0 38 24" fill="none"><rect width="38" height="24" rx="4" fill="#252525"/><circle cx="14" cy="12" r="8" fill="#EB001B"/><circle cx="24" cy="12" r="8" fill="#F79E1B"/></svg>
+                    </div>
+                    <div>
+                      <strong>Carte bancaire</strong>
+                      <p id="stripe-desc" class="payment-method-desc">Visa, Mastercard, CB — Paiement sécurisé Stripe</p>
+                    </div>
+                  </div>
+                  <svg class="payment-method-check" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+                </label>
+
+                <label class="payment-method-option" id="method-paypal-label">
+                  <input type="radio" name="payment_method" value="paypal"
+                    aria-describedby="paypal-desc">
+                  <div class="payment-method-content">
+                    <div class="payment-method-icons" aria-hidden="true">
+                      <svg width="60" height="20" viewBox="0 0 60 20" fill="none"><text y="15" fill="#003087" font-size="14" font-weight="bold" font-family="Arial">Pay</text><text x="26" y="15" fill="#009cde" font-size="14" font-weight="bold" font-family="Arial">Pal</text></svg>
+                    </div>
+                    <div>
+                      <strong>PayPal</strong>
+                      <p id="paypal-desc" class="payment-method-desc">Payer avec votre compte PayPal</p>
+                    </div>
+                  </div>
+                  <svg class="payment-method-check" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+                </label>
+              </div>
+
+              <!-- Zone de paiement Stripe (Elements) -->
+              <div id="stripe-payment-section" class="stripe-section">
+                <div class="form-group">
+                  <label for="card-element" class="form-label">
+                    Numéro de carte <span class="required">*</span>
+                  </label>
+                  <!-- Stripe Card Element sera monté ici par JavaScript -->
+                  <div id="card-element" class="stripe-card-element" role="group" aria-label="Informations de carte bancaire">
+                    <!-- Stripe injecte ses propres iframes ici -->
+                  </div>
+                  <!-- Messages d'erreur Stripe -->
+                  <div id="card-errors" class="form-error" role="alert" aria-live="assertive"></div>
+                </div>
+              </div>
+
+              <!-- Zone PayPal (bouton PayPal SDK) -->
+              <div id="paypal-payment-section" class="paypal-section" hidden>
+                <div id="paypal-button-container" aria-label="Bouton PayPal"></div>
+              </div>
+            </fieldset>
+
+            <!-- Notes de commande -->
+            <div class="form-group">
+              <label for="order-notes" class="form-label">Instructions de livraison <span style="color:var(--color-text-disabled);font-weight:300">(optionnel)</span></label>
+              <textarea id="order-notes" name="customer_notes" class="form-input form-textarea"
+                rows="3" placeholder="Instructions particulières pour la livraison..." maxlength="500"></textarea>
+            </div>
+
+            <!-- Consentement newsletter -->
+            <label class="filter-checkbox" style="margin-bottom:var(--space-6)">
+              <input type="checkbox" name="newsletter_opt_in" id="nl-optin">
+              <span style="font-size:var(--text-sm)">
+                Je souhaite recevoir les offres et nouveautés par email (facultatif)
+              </span>
+            </label>
+
+            <!-- Bouton commander -->
+            <div class="checkout-submit">
+              <button type="submit" class="btn btn--primary btn--block btn--large" id="submit-order">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                Confirmer et payer
+              </button>
+              <p class="checkout-legal" style="margin-top:var(--space-3);font-size:var(--text-xs);color:var(--color-text-muted);text-align:center">
+                En passant commande, vous acceptez nos
+                <a href="cgv.html">Conditions Générales de Vente</a>
+                et notre
+                <a href="politique-confidentialite.html">Politique de confidentialité</a>.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <!-- ====== RÉCAPITULATIF COMMANDE ====== -->
+        <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+          <div class="checkout-summary__inner">
+            <h2 id="checkout-summary-title" class="cart-summary__title">Votre commande</h2>
+
+            <!-- Articles -->
+            <div id="checkout-items" aria-label="Articles de la commande">
+              <!-- Injecté par checkout.ts -->
+            </div>
+
+            <!-- Totaux -->
+            <dl class="summary-lines">
+              <div class="summary-line">
+                <dt>Sous-total</dt>
+                <dd id="co-subtotal">—</dd>
+              </div>
+              <div class="summary-line" id="co-discount-row" hidden>
+                <dt>Promo</dt>
+                <dd id="co-discount" style="color:var(--color-success)">—</dd>
+              </div>
+              <div class="summary-line">
+                <dt>Livraison</dt>
+                <dd id="co-shipping">Calculée</dd>
+              </div>
+              <div class="summary-line summary-line--total">
+                <dt>Total TTC</dt>
+                <dd id="co-total"><strong>—</strong></dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" role="status"></div>
+  <svg class="color-filters" aria-hidden="true" style="position:absolute;width:0;height:0;">
+    <defs><filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter></defs>
+  </svg>
+  <script src="public/js/app.js" defer></script>
+  <script src="public/js/checkout.js" defer></script>
+</body>
+</html>

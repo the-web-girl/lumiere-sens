@@ -1,0 +1,205 @@
+/* =====================================================
+   variables.css — Lumière & Sens
+   Système de design : couleurs, typographie, espacement
+   
+   Palette : tons naturels, doux, neutres (lin, crème,
+   grège, taupe, charbon). Pas de couleurs vives.
+   
+   WCAG 1.4.3 : ratio de contraste minimum 4.5:1 pour
+   le texte normal, 3:1 pour les grands textes
+   ===================================================== */
+
+:root {
+  /* ------------------------------------------------
+     COULEURS PRIMAIRES — tons naturels
+     Tous validés pour contraste WCAG AA
+  ------------------------------------------------ */
+
+  /* Fond principal : blanc cassé chaud */
+  --color-bg:           #faf8f5;
+  /* Fond secondaire : crème légèrement plus foncé */
+  --color-bg-alt:       #f5f0eb;
+  /* Fond tertiaire : grège doux */
+  --color-bg-subtle:    #ede8e1;
+
+  /* Texte principal : charbon doux (ratio > 9:1 sur fond clair) */
+  --color-text:         #2a2520;
+  /* Texte secondaire : taupe (ratio ~5:1) */
+  --color-text-muted:   #6b6258;
+  /* Texte désactivé : (ratio ~3.1:1, utilisé uniquement en grand) */
+  --color-text-disabled:#9e9590;
+
+  /* Accent principal : brun doré chaleureux */
+  --color-accent:       #8b6f5c;
+  /* Accent hover : légèrement plus sombre */
+  --color-accent-dark:  #6d5244;
+  /* Accent clair : pour fonds de badges */
+  --color-accent-light: #d4b8aa;
+
+  /* Bordures */
+  --color-border:       #d8d1c9;
+  --color-border-light: #ede8e1;
+
+  /* États fonctionnels */
+  --color-success:      #4a7c59;  /* vert sauge — ratio > 4.5:1 */
+  --color-error:        #9b3a3a;  /* rouge brique — ratio > 4.5:1 */
+  --color-warning:      #8a6914;  /* moutarde foncé — ratio > 4.5:1 */
+  --color-info:         #2d5f8a;  /* bleu ardoise — ratio > 4.5:1 */
+
+  /* Focus WCAG 2.4.7 : couleur vive pour visibilité maximale */
+  --color-focus:        #1a5fa8;
+
+  /* ------------------------------------------------
+     TYPOGRAPHIE
+     Cormorant Garamond = titres (élégant, serif)
+     Inter = corps de texte (lisible, sans-serif)
+  ------------------------------------------------ */
+  --font-heading:       'Cormorant Garamond', Georgia, serif;
+  --font-body:          'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:          'Courier New', monospace;
+
+  /* Échelle typographique modulaire (ratio 1.25 — Major Third) */
+  --text-xs:    0.75rem;    /* 12px */
+  --text-sm:    0.875rem;   /* 14px */
+  --text-base:  1rem;       /* 16px */
+  --text-md:    1.125rem;   /* 18px */
+  --text-lg:    1.25rem;    /* 20px */
+  --text-xl:    1.5rem;     /* 24px */
+  --text-2xl:   1.875rem;   /* 30px */
+  --text-3xl:   2.25rem;    /* 36px */
+  --text-4xl:   3rem;       /* 48px */
+  --text-5xl:   3.75rem;    /* 60px */
+
+  /* Graisse de police */
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semi:    600;
+
+  /* Hauteur de ligne */
+  --leading-tight:  1.25;
+  --leading-snug:   1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed:1.625;
+  --leading-loose:  2;
+
+  /* Espacement des lettres */
+  --tracking-tight:  -0.025em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.1em;
+  --tracking-widest:  0.15em;
+
+  /* ------------------------------------------------
+     ESPACEMENT — grille de 4px (0.25rem)
+  ------------------------------------------------ */
+  --space-1:    0.25rem;   /* 4px */
+  --space-2:    0.5rem;    /* 8px */
+  --space-3:    0.75rem;   /* 12px */
+  --space-4:    1rem;      /* 16px */
+  --space-5:    1.25rem;   /* 20px */
+  --space-6:    1.5rem;    /* 24px */
+  --space-8:    2rem;      /* 32px */
+  --space-10:   2.5rem;    /* 40px */
+  --space-12:   3rem;      /* 48px */
+  --space-16:   4rem;      /* 64px */
+  --space-20:   5rem;      /* 80px */
+  --space-24:   6rem;      /* 96px */
+  --space-32:   8rem;      /* 128px */
+
+  /* ------------------------------------------------
+     MISE EN PAGE
+  ------------------------------------------------ */
+  /* Largeur maximale du container */
+  --container-max:   1280px;
+  --container-prose: 720px;
+  --container-pad:   clamp(1rem, 4vw, 2rem);
+
+  /* En-tête */
+  --header-height:   70px;
+  --header-height-mobile: 60px;
+  --a11y-bar-height: 44px;
+
+  /* ------------------------------------------------
+     EFFETS
+  ------------------------------------------------ */
+  /* Coins arrondis */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+
+  /* Ombres légères (pas d'ombres agressives = style sobre) */
+  --shadow-sm:  0 1px 3px rgba(42, 37, 32, 0.06);
+  --shadow-md:  0 4px 12px rgba(42, 37, 32, 0.08);
+  --shadow-lg:  0 8px 24px rgba(42, 37, 32, 0.10);
+  --shadow-xl:  0 16px 40px rgba(42, 37, 32, 0.12);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-base:   250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* ------------------------------------------------
+     Z-INDEX — couches d'empilement
+  ------------------------------------------------ */
+  --z-base:     1;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-header:   300;
+  --z-overlay:  400;
+  --z-modal:    500;
+  --z-toast:    600;
+  --z-a11y:     700;
+}
+
+/* =====================================================
+   MODES D'ACCESSIBILITÉ — activés par classes sur body
+   ===================================================== */
+
+/* Mode Dyslexie : police OpenDyslexic (chargée via CDN) */
+.mode-dyslexia {
+  --font-body:    'OpenDyslexic', 'Comic Sans MS', sans-serif;
+  --font-heading: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+  --leading-normal: 1.8;
+  --tracking-normal: 0.05em;
+}
+
+/* Mode Zoom texte : niveau 1 (+20%) */
+.zoom-level-1 {
+  font-size: 120% !important;
+}
+
+/* Mode Zoom texte : niveau 2 (+40%) */
+.zoom-level-2 {
+  font-size: 140% !important;
+}
+
+/* Mode Daltonien : applique le filtre SVG deutéranopie */
+.mode-colorblind {
+  filter: url(#deuteranopia-filter);
+}
+
+/* =====================================================
+   THÈME SOMBRE — respect des préférences système
+   WCAG 1.4.3 : contrastes maintenus en dark mode
+   ===================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:           #1e1a17;
+    --color-bg-alt:       #252018;
+    --color-bg-subtle:    #2e2820;
+    --color-text:         #f0ebe4;
+    --color-text-muted:   #b5aca2;
+    --color-text-disabled:#7a7269;
+    --color-accent:       #c49b85;
+    --color-accent-dark:  #e0b89e;
+    --color-accent-light: #5a3f30;
+    --color-border:       #3d3529;
+    --color-border-light: #2e2820;
+    --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.25);
+    --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg:  0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}

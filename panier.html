@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <meta name="robots" content="noindex"> <!-- Ne pas indexer le panier -->
+  <title>Panier — Lumière & Sens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="public/css/reset.css">
+  <link rel="stylesheet" href="public/css/variables.css">
+  <link rel="stylesheet" href="public/css/accessibility.css">
+  <link rel="stylesheet" href="public/css/main.css">
+  <link rel="stylesheet" href="public/css/components.css">
+  <link rel="stylesheet" href="public/css/pages/cart.css">
+  <link rel="icon" type="image/svg+xml" href="public/images/favicon.svg">
+</head>
+<body data-lang="fr">
+
+  <div class="skip-links" role="navigation" aria-label="Liens de navigation rapide">
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+  </div>
+
+  <div class="accessibility-bar" role="toolbar" aria-label="Options d'accessibilité">
+    <div class="accessibility-bar__inner">
+      <button id="btn-dyslexia" class="a11y-btn" aria-pressed="false" title="Police dyslexique"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h8m-8 6h16"/></svg><span class="a11y-btn__label">Dys</span></button>
+      <button id="btn-zoom" class="a11y-btn" aria-pressed="false" title="Zoom"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg><span class="a11y-btn__label">A+</span></button>
+      <button id="btn-colorblind" class="a11y-btn" aria-pressed="false" title="Daltonien"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/></svg><span class="a11y-btn__label">👁</span></button>
+    </div>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <div class="header__inner">
+        <a href="index.html" class="site-logo" aria-label="Lumière & Sens — Retour à l'accueil">
+          <span class="logo-accent" aria-hidden="true">L&S</span>
+          <span class="logo-full">Lumière <em>&</em> Sens</span>
+        </a>
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Navigation principale">
+          <button class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">
+            <span class="burger-bar" aria-hidden="true"></span>
+            <span class="burger-bar" aria-hidden="true"></span>
+            <span class="burger-bar" aria-hidden="true"></span>
+          </button>
+          <ul class="nav-menu" id="nav-menu" role="list">
+            <li><a href="index.html" class="nav-link">Accueil</a></li>
+            <li><a href="boutique.html" class="nav-link">Boutique</a></li>
+            <li><a href="about.html" class="nav-link">Notre histoire</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <div class="lang-switcher" role="navigation" aria-label="Changer de langue">
+            <button class="lang-btn" aria-expanded="false" id="lang-btn"><span id="lang-current">FR</span><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6,9 12,15 18,9"/></svg></button>
+            <ul class="lang-dropdown" role="listbox" id="lang-dropdown">
+              <li role="option" aria-selected="true"><button data-lang="fr">Français</button></li>
+              <li role="option" aria-selected="false"><button data-lang="en">English</button></li>
+              <li role="option" aria-selected="false"><button data-lang="de">Deutsch</button></li>
+            </ul>
+          </div>
+          <a href="panier.html" class="icon-btn cart-btn" aria-label="Panier — 0 articles">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+
+      <!-- Titre page -->
+      <div class="cart-page-header">
+        <h1 class="cart-page-title">Votre panier</h1>
+        <!-- Indicateur de progression du tunnel d'achat -->
+        <nav class="checkout-steps" aria-label="Étapes de commande">
+          <ol class="steps-list" role="list">
+            <li class="step step--active" aria-current="step">
+              <span class="step-number" aria-hidden="true">1</span>
+              <span class="step-label">Panier</span>
+            </li>
+            <li class="step" aria-disabled="true">
+              <span class="step-number" aria-hidden="true">2</span>
+              <span class="step-label">Livraison</span>
+            </li>
+            <li class="step" aria-disabled="true">
+              <span class="step-number" aria-hidden="true">3</span>
+              <span class="step-label">Paiement</span>
+            </li>
+            <li class="step" aria-disabled="true">
+              <span class="step-number" aria-hidden="true">4</span>
+              <span class="step-label">Confirmation</span>
+            </li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- Layout panier -->
+      <div class="cart-layout" id="cart-layout">
+
+        <!-- ---- Contenu panier (articles) ---- -->
+        <section class="cart-items-section" aria-label="Articles dans votre panier">
+
+          <!-- Panier vide -->
+          <div id="cart-empty" class="cart-empty" hidden>
+            <svg aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <h2>Votre panier est vide</h2>
+            <p>Découvrez nos bougies artisanales et parfums d'intérieur.</p>
+            <a href="boutique.html" class="btn btn--primary">Découvrir la boutique</a>
+          </div>
+
+          <!-- Table des articles — accessible avec role="table" -->
+          <div id="cart-items" role="region" aria-label="Liste des articles du panier">
+            <table class="cart-table" aria-label="Détail de votre panier">
+              <thead>
+                <tr>
+                  <th scope="col">Produit</th>
+                  <th scope="col">Prix unitaire</th>
+                  <th scope="col">Quantité</th>
+                  <th scope="col">Total</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="cart-tbody">
+                <!-- Lignes injectées par JavaScript (cart.ts) -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Actions bas de panier -->
+          <div class="cart-actions">
+            <a href="boutique.html" class="btn btn--ghost">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+              Continuer mes achats
+            </a>
+            <button id="clear-cart" class="btn btn--text" style="color:var(--color-error)">
+              Vider le panier
+            </button>
+          </div>
+        </section>
+
+        <!-- ---- Récapitulatif commande ---- -->
+        <aside class="cart-summary" aria-labelledby="summary-title">
+          <h2 id="summary-title" class="cart-summary__title">Récapitulatif</h2>
+
+          <dl class="summary-lines">
+            <div class="summary-line">
+              <dt>Sous-total</dt>
+              <dd id="summary-subtotal">0,00 €</dd>
+            </div>
+            <div class="summary-line" id="discount-line" hidden>
+              <dt>Remise code promo</dt>
+              <dd id="summary-discount" style="color:var(--color-success)">- 0,00 €</dd>
+            </div>
+            <div class="summary-line">
+              <dt>Livraison</dt>
+              <dd id="summary-shipping">
+                <span class="free-shipping-msg" style="color:var(--color-success)">Offerte à partir de 50€</span>
+              </dd>
+            </div>
+            <div class="summary-line summary-line--total">
+              <dt>Total TTC</dt>
+              <dd id="summary-total"><strong>0,00 €</strong></dd>
+            </div>
+          </dl>
+
+          <!-- Code promo -->
+          <div class="coupon-section">
+            <label for="coupon-input" class="form-label">Code promo</label>
+            <div class="input-group">
+              <input
+                type="text"
+                id="coupon-input"
+                class="form-input"
+                placeholder="Ex : BIENVENUE10"
+                autocomplete="off"
+                aria-describedby="coupon-feedback"
+                style="text-transform:uppercase"
+              >
+              <button id="apply-coupon" class="btn btn--outline">Appliquer</button>
+            </div>
+            <p id="coupon-feedback" class="form-hint" aria-live="polite"></p>
+          </div>
+
+          <!-- Modes de paiement acceptés -->
+          <div class="payment-accepted" aria-label="Modes de paiement acceptés">
+            <p class="payment-accepted__label">Paiement sécurisé</p>
+            <div class="payment-icons-row">
+              <svg aria-label="Visa" role="img" width="38" height="24" viewBox="0 0 38 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="38" height="24" rx="4" fill="#1A1F71"/><text x="50%" y="16" text-anchor="middle" fill="white" font-size="11" font-weight="bold" font-family="Arial">VISA</text>
+              </svg>
+              <svg aria-label="Mastercard" role="img" width="38" height="24" viewBox="0 0 38 24" fill="none">
+                <rect width="38" height="24" rx="4" fill="#252525"/>
+                <circle cx="14" cy="12" r="8" fill="#EB001B"/>
+                <circle cx="24" cy="12" r="8" fill="#F79E1B"/>
+                <path d="M19 6.8A8 8 0 0 1 19 17.2 8 8 0 0 1 19 6.8z" fill="#FF5F00"/>
+              </svg>
+              <svg aria-label="PayPal" role="img" width="38" height="24" viewBox="0 0 38 24" fill="none">
+                <rect width="38" height="24" rx="4" fill="#F5F5F5" stroke="#E0E0E0"/>
+                <text x="50%" y="16" text-anchor="middle" fill="#003087" font-size="9" font-weight="bold" font-family="Arial">PayPal</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bouton commander -->
+          <a href="checkout.html" class="btn btn--primary btn--block btn--large" id="checkout-btn">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Commander en toute sécurité
+          </a>
+
+          <!-- Réassurance sécurité -->
+          <ul class="cart-reassurance" role="list">
+            <li>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Paiement 100% sécurisé SSL
+            </li>
+            <li>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,11 12,14 22,4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Retours gratuits sous 30 jours
+            </li>
+            <li>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              Livraison offerte dès 50€
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Produits suggérés -->
+      <section class="cart-suggestions" aria-labelledby="suggestions-title">
+        <h2 id="suggestions-title" class="section-title" style="font-size:var(--text-2xl)">
+          Vous aimerez aussi
+        </h2>
+        <div class="products-grid" id="suggestions-grid" role="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer" class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year"></span> Lumière & Sens. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" role="status"></div>
+  <svg class="color-filters" aria-hidden="true" style="position:absolute;width:0;height:0;">
+    <defs><filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter></defs>
+  </svg>
+  <script src="public/js/app.js" defer></script>
+  <script src="public/js/cart.js" defer></script>
+</body>
+</html>

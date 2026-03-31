@@ -1,0 +1,24 @@
+/* pages/home.css — Styles spécifiques page d'accueil */
+/* Les composants réutilisables sont dans components.css */
+
+/* =====================================================
+   PAGE D'ACCUEIL — ajustements de spacing et z-index
+   ===================================================== */
+
+/* La section hero est à pleine hauteur immédiatement */
+.hero {
+  margin-top: 0;
+}
+
+/* Assurer que les sections alternent bien sur fond clair/neutre */
+.featured-products {
+  background: var(--color-bg);
+}
+
+.brand-story {
+  background: var(--color-bg-alt);
+}
+
+.testimonials {
+  background: var(--color-bg);
+}

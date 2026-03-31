@@ -1,0 +1,260 @@
+/* checkout.css — Page commande */
+
+/* En-tête checkout simplifié */
+.checkout-header {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--space-4) 0;
+}
+
+.checkout-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.checkout-security {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-success);
+  font-weight: var(--weight-medium);
+}
+
+/* Layout checkout : formulaire + résumé */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-12);
+  align-items: start;
+  padding: var(--space-10) 0 var(--space-20);
+}
+
+@media (max-width: 1023px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+  /* Résumé avant le formulaire sur mobile */
+  .checkout-summary { order: -1; }
+}
+
+/* Sections du formulaire */
+.checkout-section {
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--space-8);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: var(--space-6);
+}
+
+.checkout-section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semi);
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.section-num {
+  width: 28px;
+  height: 28px;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  flex-shrink: 0;
+}
+
+/* Rangée de formulaire 2 colonnes */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 599px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.form-group { margin-bottom: var(--space-5); }
+.form-group:last-child { margin-bottom: 0; }
+
+/* Options de paiement */
+.payment-methods-choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.payment-method-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-height: 64px;
+}
+
+.payment-method-option:has(input:checked) {
+  border-color: var(--color-accent);
+  background: rgba(139, 111, 92, 0.04);
+}
+
+.payment-method-option input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.payment-method-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1;
+}
+
+.payment-method-icons {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.payment-method-content strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+}
+
+.payment-method-desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.payment-method-check {
+  color: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.payment-method-option:has(input:checked) .payment-method-check { opacity: 1; }
+
+/* Element Stripe */
+.stripe-card-element {
+  padding: var(--space-4);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  min-height: 44px;
+  transition: border-color var(--transition-fast);
+}
+
+.stripe-card-element.StripeElement--focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(139, 111, 92, 0.15);
+}
+
+.stripe-card-element.StripeElement--invalid {
+  border-color: var(--color-error);
+}
+
+/* Résumé commande sticky */
+.checkout-summary {
+  position: sticky;
+  top: calc(var(--a11y-bar-height) + var(--space-4));
+}
+
+.checkout-summary__inner {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+/* Articles dans le résumé checkout */
+.checkout-item {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.checkout-item:last-of-type { border-bottom: none; }
+
+.checkout-item__img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+  flex-shrink: 0;
+}
+
+.checkout-item__info { flex: 1; }
+
+.checkout-item__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  margin-bottom: var(--space-1);
+}
+
+.checkout-item__qty {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.checkout-item__price {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  white-space: nowrap;
+}
+
+/* Bouton soumettre */
+.checkout-submit {
+  position: sticky;
+  bottom: var(--space-4);
+  background: var(--color-bg);
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border-light);
+  margin-top: var(--space-6);
+}
+
+/* Steps checkout dans le header */
+.steps-list {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+}
+
+.step { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-text-disabled); }
+.step:not(:last-child)::after { content: '›'; margin: 0 var(--space-3); color: var(--color-border); }
+.step--active { color: var(--color-accent); font-weight: var(--weight-semi); }
+.step-number {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--color-bg-alt);
+  border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+}
+.step--active .step-number { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+@media (max-width: 767px) { .step-label { display: none; } }
